@@ -115,6 +115,7 @@ cafe; cofipoi
 bailar; dacipoi
 Culo; culopoi
 Tarado; taropoi; Ta(ra)do
+Gato; catopoi; CAToPoi
 
 
 ## ejemplos: Oraciones Típicas (aplicando formato general) aunque no es estricto
