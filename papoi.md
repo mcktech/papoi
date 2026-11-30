@@ -116,6 +116,7 @@ bailar; dacipoi
 Culo; culopoi
 Tarado; taropoi; Ta(ra)do
 Gato; catopoi; CAToPoi
+Calor; hotopoi; Hot
 
 
 ## ejemplos: Oraciones Típicas (aplicando formato general) aunque no es estricto
