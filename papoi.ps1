@@ -893,7 +893,7 @@ switch ($cmd) {
         $sec = Find-Section $Dest
         if (-not $sec) { break }
         $hits = Find-Rows $sec $arg
-        Write-Host ''
+        Write-Host 'AAAAAAAAAAAAAA' 
         if ($hits.Count -eq 0) { Write-Host "Sin coincidencias para '$arg' en [$($sec.Name)]." -ForegroundColor $ColAviso; break }
         Write-Host "[$($sec.Name)] coincidencias: $($hits.Count)" -ForegroundColor $ColTitulo
         $sel = @(Select-Rows $hits -Multi)
