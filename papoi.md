@@ -43,7 +43,7 @@ Amarillo; Iyoi
 
 ## Vocabulario
 Español; Papoiongo; Origen
-hola; oa; hola
+hola; oa / oapoi; hola
 cómo estás?; kotapoi; cómo ta'?
 qué es eso?; kotopoi; -
 vení acá!; katapoi; acá ta'
