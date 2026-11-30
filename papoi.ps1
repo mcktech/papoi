@@ -120,7 +120,7 @@ function Show-Help {
     Hl '-File <ruta>'        "Archivo local. Sin -File se usa GitHub ($GhOwner/$GhRepo); sin token es solo lectura"
     Write-Host ''
     Write-Host 'Seccion = "## Nombre". Su 1er renglon no vacio es el encabezado: define separador (; = o :) y columnas. Las filas siguen hasta una linea en blanco.' -ForegroundColor $ColAyudaTexto
-    Write-Host "Confirmaciones: Enter = si, otra tecla = no, sin respuesta en ${TIMEOUT_S}s = no." -ForegroundColor $ColAyudaTexto
+    Write-Host "Confirmaciones: botones (flechas + Enter, o la inicial). Esc = no, sin actividad en ${TIMEOUT_S}s = no." -ForegroundColor $ColAyudaTexto
     Write-Host 'Modo local: antes de cada escritura se guarda copia en <carpeta del md>\bk\papoi_bk.zip. Modo GitHub: cada guardado es un commit.' -ForegroundColor $ColAyudaTexto
     Write-Host ''
 }
@@ -200,9 +200,23 @@ function Write-Prompt([string]$msg, [string]$extra = '') {
     Write-Host "(${TIMEOUT_S}s) " -ForegroundColor $ColTimeout -NoNewline
 }
 
+# Respaldo por teclas (mismos nombres de parametros que Mck-lib); si la lib carga, lo pisa
+function mck-retro-input {
+    param([string]$Mensaje, [string[]]$Botones, [string]$Default, [string]$Cancel, [string]$OnTimeout, [int]$Timeout = $TIMEOUT_S)
+    $volver = $Botones -contains 'Volver'
+    $extra = if ($volver) { 'Arriba=volver' } else { '' }
+    Write-Prompt $Mensaje $extra
+    $t = Read-Tecla $Timeout 'N'
+    if ($t -eq 'Enter') { 'Si' } elseif ($volver -and $t -eq 'UpArrow') { 'Volver' } else { 'No' }
+}
+
+# Enter = Si | Esc, sin respuesta o sin consola = No. Una tecla detiene la cuenta
+function Read-Boton([string]$msg, [string[]]$botones = @('Si', 'No')) {
+    mck-retro-input -Mensaje $msg -Botones $botones -Default 'Si' -Cancel 'No' -OnTimeout 'No' -Timeout $TIMEOUT_S
+}
+
 function Confirm-Enter([string]$msg) {
-    Write-Prompt $msg
-    return ((Read-Tecla $TIMEOUT_S 'N') -eq 'Enter')
+    return ((Read-Boton $msg) -eq 'Si')
 }
 
 function Read-LineT([int]$seg = $TIMEOUT_S) {
@@ -449,10 +463,9 @@ function Edit-Row($sec, $row) {
             if ($newLine -ceq $oldNorm) { Write-Host 'Sin cambios.' -ForegroundColor $ColAviso; return $false }
             Show-Diff $row.Raw $newLine
             Write-Host ''
-            Write-Prompt 'Guardar?' 'Arriba=volver'
-            $t = Read-Tecla $TIMEOUT_S 'N'
-            if ($t -eq 'Enter') { $L[$row.Idx] = $newLine; $script:editOldPap = $orig[1]; $script:editNewPap = $vals[1]; return $true }
-            elseif ($t -eq 'UpArrow') { $i = $n - 1; continue }
+            $t = Read-Boton 'Guardar?' 'Si', 'Volver', 'No'
+            if ($t -eq 'Si') { $L[$row.Idx] = $newLine; $script:editOldPap = $orig[1]; $script:editNewPap = $vals[1]; return $true }
+            elseif ($t -eq 'Volver') { $i = $n - 1; continue }
             else { Write-Host 'Cancelado.' -ForegroundColor $ColCancelado; return $false }
         }
         Clear-Host
@@ -756,10 +769,9 @@ function Read-AddInteractive($sec, [string]$first) {
             Write-Host ''
             Show-Diff '' $line
             Write-Host ''
-            Write-Prompt 'Agregar?' 'Arriba=volver'
-            $t = Read-Tecla $TIMEOUT_S 'N'
-            if ($t -eq 'Enter') { return $line }
-            elseif ($t -eq 'UpArrow') { $i = $n - 1; continue }
+            $t = Read-Boton 'Agregar?' 'Si', 'Volver', 'No'
+            if ($t -eq 'Si') { return $line }
+            elseif ($t -eq 'Volver') { $i = $n - 1; continue }
             else { return $null }
         }
         Clear-Host
@@ -798,6 +810,23 @@ function Read-AddInteractive($sec, [string]$first) {
                 if (Confirm-Enter 'Cancelar?') { return $null }
             }
         }
+    }
+}
+
+# ---------- Mck-lib (botones) ----------
+# Va despues de las funciones propias para pisarlas. Copia junto al script; si no hay, se baja del repo.
+# Si no carga: log en %TEMP% y quedan Read-Tecla y mck-retro-input de este script
+if ($cmd -in 'Add', 'Del', 'Edit') {
+    $cTimeout = $ColTimeout; $cTitulo = $ColTeclaEco   # colores que usa Read-Tecla de la lib
+    try {
+        $lib = if ($PSScriptRoot) { Join-Path $PSScriptRoot 'Mck-lib.ps1' }
+        if ($lib -and (Test-Path -LiteralPath $lib)) { . $lib }
+        else {
+            $src = Invoke-RestMethod "https://raw.githubusercontent.com/$GhOwner/$GhRepo/$GhBranch/Mck-lib.ps1" -TimeoutSec 10
+            . ([scriptblock]::Create($src.TrimStart([char]0xFEFF)))
+        }
+    } catch {
+        try { "$(Get-Date -Format 'dd-MM-yyyy HH:mm:ss'): Mck-lib: $($_.Exception.Message)" | Add-Content -LiteralPath (Join-Path ([IO.Path]::GetTempPath()) 'papoi_error.log') } catch { }
     }
 }
 
