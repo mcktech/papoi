@@ -43,7 +43,7 @@ Amarillo; Iyoi
 
 ## Vocabulario
 Español; Papoiongo; Origen
-hola; oa; hola
+hola; oa / oapoi; hola
 cómo estás?; kotapoi; cómo ta'?
 qué es eso?; kotopoi; -
 vení acá!; katapoi; acá ta'
@@ -112,6 +112,11 @@ Gordo; godopoi
 Gracioso; funipoi; funny
 Pelotudo; tudopoi
 cafe; cofipoi
+bailar; dacipoi
+Culo; culopoi
+Tarado; taropoi; Ta(ra)do
+Gato; catopoi; CAToPoi
+Calor; hotopoi; Hot
 
 
 ## ejemplos: Oraciones Típicas (aplicando formato general) aunque no es estricto
@@ -144,6 +149,8 @@ Estas triste?; titepapoi?
 Estoy contento!!; yupipoi!
 Gordo gracioso!; godofunipapoi
 Miralo al pelotudo; vedopoi tudopapoi
+sos tarado, tonto; taropoi papoi; taropapoi
+Viste a mi gato?; vidopoi catopoi papoi?; catopoi vidopapoi? . catovidopapoi??
 
 ## Conjugaciones comunes
 
