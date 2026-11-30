@@ -74,9 +74,10 @@ $ColEditPrompt     = 'Green'     # "editar:"
 $ColEditBuffer     = 'White'     # texto que se esta editando
 
 # --- Resultado de -Query ---
-$ColQueryEsp       = 'White'      # termino en español
+$ColQueryEsp       = 'Black'      # termino en español
 $ColQueryEspB    = 'Magenta'  # termino en español BackgroundColor
-$ColQueryPapoi     = 'White'     # termino papoiongo y resto de las columnas (3ra en adelante: origen, formateado/short, etc.)
+$ColQuerySep       = 'DarkGray'  # separador (ej: "=")
+$ColQueryPapoi     = 'Black'     # termino papoiongo y resto de las columnas (3ra en adelante: origen, formateado/short, etc.)
 $ColQueryPapoiB   = 'Green' # termino papoiongo BackgroundColor
 
 
