@@ -74,9 +74,11 @@ $ColEditPrompt     = 'Green'     # "editar:"
 $ColEditBuffer     = 'White'     # texto que se esta editando
 
 # --- Resultado de -Query ---
-$ColQueryEsp       = 'Magenta'      # termino en español
-$ColQuerySep       = 'Gray'  # el " = "
-$ColQueryPapoi     = 'Green'     # termino papoiongo y resto de las columnas (3ra en adelante: origen, formateado/short, etc.)
+$ColQueryEsp       = 'White'      # termino en español
+$ColQueryEspB    = 'Magenta'  # termino en español BackgroundColor
+$ColQueryPapoi     = 'White'     # termino papoiongo y resto de las columnas (3ra en adelante: origen, formateado/short, etc.)
+$ColQueryPapoiB   = 'Green' # termino papoiongo BackgroundColor
+
 
 # --- Resultado de -DestList ---
 $ColDestFormato    = 'Gray'      # "formato: ..." (encabezado de la seccion)
@@ -90,12 +92,12 @@ Add-Type -AssemblyName System.IO.Compression.FileSystem
 $GhOwner = 'mcktech'; $GhRepo = 'papoi'; $GhPath = 'papoi.md'; $GhBranch = 'main'
 
 # ---------- Encabezado ----------
-$bannerTxt = '****  Editor de Papoiongo (by Mck)  ****'
-$bannerBar = '*' * $bannerTxt.Length
-Write-Host ''
-Write-Host $bannerBar -ForegroundColor $ColBanner
+$bannerTxt = '----  Editor de Papoiongo (by Mck)  ----'
+# $bannerBar = '*' * $bannerTxt.Length
+# Write-Host ''
+# Write-Host $bannerBar -ForegroundColor $ColBanner
 Write-Host $bannerTxt -ForegroundColor $ColBanner
-Write-Host $bannerBar -ForegroundColor $ColBanner
+# Write-Host $bannerBar -ForegroundColor $ColBanner
 Write-Host ''
 
 # ---------- Ayuda ----------
@@ -870,13 +872,13 @@ switch ($cmd) {
                 # Columnas 3+ (si tienen dato): se muestran detras, separadas por " ; "
                 $extra = @()
                 if ($r.F.Count -gt 2) { $extra = @($r.F[2..($r.F.Count - 1)] | Where-Object { $_ -ne '' -and $_ -ne '-' }) }
-                Write-Host $r.F[0] -ForegroundColor $ColQueryEsp -NoNewline:$dos
+                Write-Host $r.F[0] -ForegroundColor $ColQueryEsp -BackgroundColor $ColQueryEspB -NoNewline:$dos
                 if ($dos) {
                     Write-Host ' = ' -ForegroundColor $ColQuerySep -NoNewline
-                    Write-Host $r.F[1] -ForegroundColor $ColQueryPapoi -NoNewline:($extra.Count -gt 0)
+                    Write-Host $r.F[1] -ForegroundColor $ColQueryPapoi -BackgroundColor $ColQueryPapoiB -NoNewline:($extra.Count -gt 0)
                     for ($k = 0; $k -lt $extra.Count; $k++) {
                         Write-Host ' ; ' -ForegroundColor $ColQuerySep -NoNewline
-                        Write-Host $extra[$k] -ForegroundColor $ColQueryPapoi -NoNewline:($k -lt $extra.Count - 1)
+                        Write-Host $extra[$k] -ForegroundColor $ColQueryPapoi -BackgroundColor $ColQueryPapoiB -NoNewline:($k -lt $extra.Count - 1)
                     }
                 }
             }
