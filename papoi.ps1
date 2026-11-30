@@ -873,15 +873,16 @@ switch ($cmd) {
                 # Columnas 3+ (si tienen dato): se muestran detras, separadas por " ; "
                 $extra = @()
                 if ($r.F.Count -gt 2) { $extra = @($r.F[2..($r.F.Count - 1)] | Where-Object { $_ -ne '' -and $_ -ne '-' }) }
-                Write-Host $r.F[0] -ForegroundColor $ColQueryEsp -BackgroundColor $ColQueryEspB -NoNewline:$dos
+                Write-Host $r.F[0] -ForegroundColor $ColQueryEsp -BackgroundColor $ColQueryEspB -NoNewline
                 if ($dos) {
                     Write-Host ' = ' -ForegroundColor $ColQuerySep -NoNewline
-                    Write-Host $r.F[1] -ForegroundColor $ColQueryPapoi -BackgroundColor $ColQueryPapoiB -NoNewline:($extra.Count -gt 0)
+                    Write-Host $r.F[1] -ForegroundColor $ColQueryPapoi -BackgroundColor $ColQueryPapoiB -NoNewline
                     for ($k = 0; $k -lt $extra.Count; $k++) {
                         Write-Host ' ; ' -ForegroundColor $ColQuerySep -NoNewline
-                        Write-Host $extra[$k] -ForegroundColor $ColQueryPapoi -BackgroundColor $ColQueryPapoiB -NoNewline:($k -lt $extra.Count - 1)
+                        Write-Host $extra[$k] -ForegroundColor $ColQueryPapoi -BackgroundColor $ColQueryPapoiB -NoNewline
                     }
                 }
+                Write-Host ''
             }
             Write-Host ''
         }
@@ -893,7 +894,7 @@ switch ($cmd) {
         $sec = Find-Section $Dest
         if (-not $sec) { break }
         $hits = Find-Rows $sec $arg
-        Write-Host 'AAAAAAAAAAAAAA' 
+        Write-Host '' 
         if ($hits.Count -eq 0) { Write-Host "Sin coincidencias para '$arg' en [$($sec.Name)]." -ForegroundColor $ColAviso; break }
         Write-Host "[$($sec.Name)] coincidencias: $($hits.Count)" -ForegroundColor $ColTitulo
         $sel = @(Select-Rows $hits -Multi)
