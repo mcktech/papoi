@@ -118,6 +118,7 @@ Tarado; taropoi; Ta(ra)do
 Gato; catopoi; CAToPoi
 Calor; hotopoi; Hot
 Cortar; cotapoi
+mucha; mutapoi; mu(ch)ta
 
 
 ## ejemplos: Oraciones Típicas (aplicando formato general) aunque no es estricto
