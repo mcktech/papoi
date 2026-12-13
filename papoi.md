@@ -153,6 +153,7 @@ Gordo gracioso!; godofunipapoi
 Miralo al pelotudo; vedopoi tudopapoi
 sos tarado, tonto; taropoi papoi; taropapoi
 Viste a mi gato?; vidopoi catopoi papoi?; catopoi vidopapoi? . catovidopapoi??
+Muchas Gracias!; mutapoi pinapoi; mutapinapoi
 
 ## Conjugaciones comunes
 
