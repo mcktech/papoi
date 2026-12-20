@@ -118,6 +118,9 @@ Tarado; taropoi; Ta(ra)do
 Gato; catopoi; CAToPoi
 Calor; hotopoi; Hot
 Cortar; cotapoi
+mucha; mutapoi; mu(ch)ta
+Feliz; japipoi; happy
+Cumple; pupepoi; pumple
 
 
 ## ejemplos: Oraciones Típicas (aplicando formato general) aunque no es estricto
@@ -152,6 +155,8 @@ Gordo gracioso!; godofunipapoi
 Miralo al pelotudo; vedopoi tudopapoi
 sos tarado, tonto; taropoi papoi; taropapoi
 Viste a mi gato?; vidopoi catopoi papoi?; catopoi vidopapoi? . catovidopapoi??
+Muchas Gracias!; mutapoi pinapoi; mutapinapoi
+Feliz Cumpleaños; japipapoi pupepapoi papoi; japipupepoi
 
 ## Conjugaciones comunes
 
