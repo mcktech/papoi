@@ -119,6 +119,7 @@ Gato; catopoi; CAToPoi
 Calor; hotopoi; Hot
 Cortar; cotapoi
 mucha; mutapoi; mu(ch)ta
+Feliz; japipoi; happy
 
 
 ## ejemplos: Oraciones Típicas (aplicando formato general) aunque no es estricto
